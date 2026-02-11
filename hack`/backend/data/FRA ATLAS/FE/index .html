@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>FRA Atlas & WebGIS DSS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Leaflet CSS for map styling -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <!-- Custom styles for the application -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <a
+  href="https://mail.google.com/mail/?view=cm&fs=1&to=stalinkondra@gmail.com&su=FRA%20Risk%20Inquiry"
+  class="mail-fab"
+  target="_blank"
+  title="Contact via Gmail"
+>
+  ✉
+</a>
+  <body>
+    <nav class="navbar">
+      <div class="navbar-brand"> FRA Atlas</div>
+    </nav>
+    <div class="main-container">
+      <!-- Left sidebar -->
+      <div class="left-sidebar">
+        <h4>State Selection</h4>
+        <select id="stateSelect">
+          <option value="">Select a State</option>
+        </select>
+        <hr />
+        <button id="analyzeBtn">Analyze FRA Risk</button>
+        <div id="riskResult"></div>
+      </div>
+
+      <div class="center-content">
+        <section class="hero">
+          <h1>FRA Atlas & WebGIS <span>Decision Support System</span></h1>
+          <p>
+            A geospatial decision-support platform to understand Forest Rights
+            Act implementation risks across Indian states. This project implements a Forest Rights Act (FRA) Atlas & WebGIS Decision Support System that visualizes state-level implementation risks across India using an interactive map interface
+          </p>
+        </section>
+        <section class="map-section">
+          <h2>Interactive Risk Map</h2>
+          <div id="map"></div>
+        </section>
+        <section class="fra-details fade-up">
+  <h2>State-wise FRA Details</h2>
+  <div class="fra-list">
+    <div class="fra-item" onclick="toggleFRA(this)">
+      <h3>Madhya Pradesh</h3>
+      <div class="fra-content">
+        <ul>
+          <li>Total Claims: 4,50,000+</li>
+          <li>Titles Issued: 3,55,000+</li>
+          <li>Pending: 95,000+</li>
+          <li>Key Concern: Verification delays</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fra-item" onclick="toggleFRA(this)">
+      <h3>Odisha</h3>
+      <div class="fra-content">
+        <ul>
+          <li>Total Claims: 3,20,000+</li>
+          <li>Titles Issued: 2,80,000+</li>
+          <li>Pending: 40,000+</li>
+          <li>Key Concern: Awareness gaps</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fra-item" onclick="toggleFRA(this)">
+      <h3>Tripura</h3>
+      <div class="fra-content">
+        <ul>
+          <li>Total Claims: 1,10,000+</li>
+          <li>Titles Issued: 1,02,000+</li>
+          <li>Pending: 8,000+</li>
+          <li>Key Concern: Boundary disputes</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fra-item" onclick="toggleFRA(this)">
+      <h3>Telangana</h3>
+      <div class="fra-content">
+        <ul>
+          <li>Total Claims: 2,60,000+</li>
+          <li>Titles Issued: 2,10,000+</li>
+          <li>Pending: 50,000+</li>
+          <li>Key Concern: Inter-department coordination</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+        <section class="states">
+          <h2>State-wise Implementation Status</h2>
+          <div class="state-cards">
+            <div class="state-card">
+              <h3>Madhya Pradesh</h3>
+              <div class="progress"><span style="width: 79%"></span></div>
+              <small>Success Rate: 79%</small>
+            </div>
+
+            <div class="state-card">
+              <h3>Tripura</h3>
+              <div class="progress"><span style="width: 92%"></span></div>
+              <small>Success Rate: 92%</small>
+            </div>
+
+            <div class="state-card">
+              <h3>Odisha</h3>
+              <div class="progress"><span style="width: 85%"></span></div>
+              <small>Success Rate: 85%</small>
+            </div>
+
+            <div class="state-card">
+              <h3>Telangana</h3>
+              <div class="progress"><span style="width: 90%"></span></div>
+              <small>Success Rate: 90%</small>
+            </div>
+          </div>
+        </section>
+      </div>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="api.js"></script>
+    <script src="map.js"></script>
+  </body>
+</html>
+

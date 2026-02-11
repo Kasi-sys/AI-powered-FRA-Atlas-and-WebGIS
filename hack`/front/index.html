@@ -1,0 +1,22 @@
+<!-- Add this in the <head> section -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Replace the left-sidebar content -->
+<div class="left-sidebar">
+    <h4>DSS Controls</h4>
+    <input type="text" id="stateSearch" placeholder="Quick Search State..." style="width:100%; padding:10px; margin-bottom:10px; border-radius:5px; border:1px solid #ccc;">
+    
+    <select id="stateSelect">
+        <option value="">Select a State</option>
+    </select>
+    <button id="analyzeBtn">Analyze FRA Risk</button>
+    
+    <hr style="margin: 20px 0; border: 0; border-top: 1px solid #ddd;">
+    
+    <!-- New Visual Analytics Section -->
+    <div id="chartContainer" style="display:none;">
+        <canvas id="riskChart"></canvas>
+    </div>
+    
+    <div id="riskResult"></div>
+</div>

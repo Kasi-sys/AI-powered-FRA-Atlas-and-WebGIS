@@ -1,0 +1,18 @@
+#stateSearch:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+    outline: none;
+}
+
+#chartContainer {
+    background: rgba(255, 255, 255, 0.8);
+    padding: 10px;
+    border-radius: var(--radius-md);
+    margin-bottom: 20px;
+}
+
+.recommendation-text {
+    font-style: italic;
+    border-left: 3px solid var(--primary);
+    padding-left: 10px;
+}

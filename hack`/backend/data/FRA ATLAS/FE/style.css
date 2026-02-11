@@ -1,0 +1,197 @@
+:root {
+  --primary: #007bff;
+  --primary-dark: #0056b3;
+  --glass-blue: rgba(102, 126, 234, 0.15);
+  --glass-purple: rgba(240, 147, 251, 0.15);
+  --border-blue: rgba(102, 126, 234, 0.3);
+  --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.15);
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --transition: 0.3s ease;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: linear-gradient(
+    135deg,
+    #f5f7fa 0%,
+    #c3cfe2 25%,
+    #667eea 50%,
+    #764ba2 75%,
+    #f093fb 100%
+  );
+  background-attachment: fixed;
+  color: #333;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 80%, rgba(120,119,198,0.1), transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255,119,198,0.1), transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(120,219,226,0.1), transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.navbar {
+  padding: 25px 40px;
+  background: var(--glass-blue);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--border-blue);
+  box-shadow: var(--shadow-soft);
+}
+
+.navbar-brand {
+  font-size: 30px;
+  font-weight: bold;
+  color: var(--primary);
+}
+.main-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.left-sidebar {
+  width: 250px;
+  padding: 20px;
+  background: rgba(195, 207, 226, 0.2);
+  backdrop-filter: blur(15px);
+  border-right: 1px solid rgba(195, 207, 226, 0.4);
+  box-shadow: var(--shadow-soft);
+}
+.center-content {
+  flex: 1;
+  padding: 20px;
+}
+.left-sidebar h4 {
+  margin-bottom: 15px;
+}
+
+.left-sidebar select,
+.left-sidebar button {
+  width: 100%;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+}
+
+.left-sidebar select {
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+}
+.left-sidebar button {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+.left-sidebar button:hover {
+  background: var(--primary-dark);
+}
+.hero {
+  text-align: center;
+  padding: 20px;
+}
+.hero h1 span {
+  color: var(--primary);
+}
+.hero p {
+  max-width: 750px;
+  margin: 15px auto;
+  color: #555;
+}
+.map-section {
+  text-align: center;
+  padding: 10px 20px;
+}
+#map {
+  height: 500px;
+  margin-top: 20px;
+  border-radius: var(--radius-md);
+  border: 3px solid var(--primary);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+.states {
+  padding: 60px 40px;
+  border-radius: var(--radius-lg);
+}
+.state-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+.state-card {
+  padding: 20px;
+  background: rgba(240,147,251,0.1);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(240,147,251,0.3);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 32px rgba(240,147,251,0.15);
+  transition: transform var(--transition), box-shadow var(--transition);
+  cursor: pointer;
+}
+.state-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(240,147,251,0.25);
+}
+.fra-details {
+  padding: 60px 30px;
+  background: rgba(255,255,255,0.35);
+}
+.fra-item {
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  background: rgba(102,126,234,0.12);
+  border: 1px solid rgba(102,126,234,0.28);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.fra-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+}
+.mail-fab {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ea4335, #c5221f);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mail-fab:hover {
+  transform: translateY(-3px);
+}
+@media (max-width: 768px) {
+  .main-container {
+    flex-direction: column;
+  }
+  #map {
+    height: 300px;
+  }
+}
